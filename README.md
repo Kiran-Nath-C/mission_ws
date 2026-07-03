@@ -22,9 +22,9 @@ Pipeline: **Prompt → LLM (Qwen3 via Ollama) → Validated Mission JSON (Pydant
 ## 2. Build the image
 
 ```bash
-git clone <this repo>
-cd <this repo>
-docker build -t mission-pipeline .
+git clone https://github.com/Kiran-Nath-C/mission_ws.git
+cd mission_ws
+docker build -t image_name .
 ```
 
 ## 3. Allow the container to use your display (one-time per session)
@@ -41,7 +41,7 @@ docker run -it --rm \
     --env DISPLAY=$DISPLAY \
     --volume /tmp/.X11-unix:/tmp/.X11-unix \
     --add-host=host.docker.internal:host-gateway \
-    mission-pipeline
+    image_name
 ```
 
 `--network host` lets the container reach Ollama on the host at `localhost:11434` (Linux Docker doesn't
@@ -94,12 +94,10 @@ Gazebo. This is the core evidence that the LLM never controls the robot directly
 ```
 src/mission_executor/
 ├── mission_executor/
-│   ├── hardcoded_loop.py   # Phase 2: waypoint loop, no LLM/validation (kept for demonstration)
+│   ├── hardcoded_loop.py   # (kept for demonstration)
 │   ├── validator.py         # Mission JSON schema + safety/guardrail checks
 │   ├── llm_planner.py       # Prompt -> LLM (Ollama/Qwen3) -> raw JSON
 │   └── mission_runner.py    # Full pipeline: prompt -> plan -> validate -> execute
 ├── package.xml
 └── setup.py
 ```
-
-See `ARCHITECTURE.md` for the full design rationale and `CITATIONS.md` for third-party sources used.
